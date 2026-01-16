@@ -1,0 +1,100 @@
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: rgba(15, 23, 42, 0.8);
+    /* Semi-transparent background matching dark theme */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-container {
+    width: 100%;
+    max-width: var(--max-width);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+    letter-spacing: -0.5px;
+    cursor: pointer;
+}
+
+.logo-dot {
+    color: var(--color-primary);
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    color: var(--color-text-main);
+}
+
+/* Optional hover underline animation */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--color-text-main);
+}
+
+.nav-link.active::after {
+    width: 100%;
+}
+
+.header-actions .btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header-actions .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+        /* Hidden on mobile for simplicity, usually needs a toggle */
+    }
+}
